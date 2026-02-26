@@ -14,7 +14,7 @@ namespace QLBH.Forms
         QLBHDbContext context = new QLBHDbContext();    // Khởi tạo biến ngữ cảnh CSDL 
         bool xuLyThem = false;                          // Kiểm tra có nhấn vào nút Thêm hay không? 
         int id;                                         // Lấy mã sản phẩm (dùng cho Sửa và Xóa) 
-        string imagesFolder = Application.StartupPath.Replace("bin\\Debug\\net8.0-windows\\Images", "Images");
+        string imagesFolder = Path.Combine(Application.StartupPath, "Images");
         public frmSanPham()
         {
             InitializeComponent();
@@ -128,7 +128,10 @@ namespace QLBH.Forms
             Binding hinhAnh = new Binding("ImageLocation", bindingSource, "HinhAnh");
             hinhAnh.Format += (s, e) =>
             {
-                e.Value = Path.Combine(imagesFolder, e.Value.ToString());
+                if (e.Value == null) { e.Value = null; return; }
+                string? v = e.Value as string;
+                if (string.IsNullOrWhiteSpace(v)) { e.Value = null; return; }
+                e.Value = Path.Combine(imagesFolder, v);
             };
             picHinhAnh.DataBindings.Add(hinhAnh);
             dataGridView.DataSource = bindingSource;

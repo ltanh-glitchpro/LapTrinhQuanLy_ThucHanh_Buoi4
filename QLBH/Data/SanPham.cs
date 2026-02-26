@@ -1,7 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore.ChangeTracking;
 using System;
 using System.Collections.Generic;
-using Microsoft.EntityFrameworkCore.ChangeTracking;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace QLBH.Data
@@ -11,7 +10,7 @@ namespace QLBH.Data
         public int ID { get; set; }
         public int HangSanXuatID { get; set; }
         public int LoaiSanPhamID { get; set; }
-        public string TenSanPham { get; set; }
+        public string TenSanPham { get; set; } = string.Empty;
         public int DonGia { get; set; }
         public int SoLuong { get; set; }
         public string? HinhAnh { get; set; }
@@ -26,10 +25,10 @@ namespace QLBH.Data
     {
         public int ID { get; set; }
         public int HangSanXuatID { get; set; }
-        public string TenHangSanXuat { get; set; }  // Thêm 
+        public string TenHangSanXuat { get; set; } = string.Empty;  // Thêm 
         public int LoaiSanPhamID { get; set; }
-        public string TenLoai { get; set; }         // Thêm 
-        public string TenSanPham { get; set; }
+        public string TenLoai { get; set; } = string.Empty;         // Thêm 
+        public string TenSanPham { get; set; } = string.Empty;
         public int DonGia { get; set; }
         public int SoLuong { get; set; }
         public string? HinhAnh { get; set; }

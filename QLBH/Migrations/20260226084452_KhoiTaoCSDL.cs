@@ -1,10 +1,14 @@
 ﻿using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 
+#nullable disable
+
 namespace QLBH.Migrations
 {
+    /// <inheritdoc />
     public partial class KhoiTaoCSDL : Migration
     {
+        /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
@@ -133,7 +137,7 @@ namespace QLBH.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     HoaDonID = table.Column<int>(type: "int", nullable: false),
                     SanPhamID = table.Column<int>(type: "int", nullable: false),
-                    SoLuongBan = table.Column<short>(type: "smallint", nullable: false),
+                    SoLuongBan = table.Column<int>(type: "int", nullable: false),
                     DonGiaBan = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
@@ -184,6 +188,7 @@ namespace QLBH.Migrations
                 column: "LoaiSanPhamID");
         }
 
+        /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
